@@ -13,8 +13,92 @@ entries:
           url: https://github.com/baserow/baserow/blob/develop/deploy/helm/baserow?ref_type=heads
       artifacthub.io/quality: production
     apiVersion: v2
+    appVersion: 3.0.2
+    created: "2026-12-17T20:19:17.11980048Z"
+    dependencies:
+    - alias: baserow-email-receiver
+      condition: baserow-email-receiver.enabled
+      name: baserow
+      repository: file://charts/baserow-common
+      version: 1.1.6
+    - alias: baserow-backend-asgi
+      name: baserow
+      repository: file://charts/baserow-common
+      version: 1.1.6
+    - alias: baserow-backend-wsgi
+      name: baserow
+      repository: file://charts/baserow-common
+      version: 1.1.6
+    - alias: baserow-frontend
+      name: baserow
+      repository: file://charts/baserow-common
+      version: 1.1.6
+    - alias: baserow-celery-beat-worker
+      name: baserow
+      repository: file://charts/baserow-common
+      version: 1.1.6
+    - alias: baserow-celery-export-worker
+      name: baserow
+      repository: file://charts/baserow-common
+      version: 1.1.6
+    - alias: baserow-celery-worker
+      name: baserow
+      repository: file://charts/baserow-common
+      version: 1.1.6
+    - alias: baserow-celery-flower
+      condition: baserow-celery-flower.enabled
+      name: baserow
+      repository: file://charts/baserow-common
+      version: 1.1.6
+    - alias: baserow-embeddings
+      condition: baserow-embeddings.enabled
+      name: baserow
+      repository: file://charts/baserow-common
+      version: 1.1.6
+    - condition: redis.enabled
+      name: redis
+      repository: https://charts.bitnami.com/bitnami
+      version: 19.5.x
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 15.5.x
+    - condition: minio.enabled
+      name: minio
+      repository: https://charts.bitnami.com/bitnami
+      version: 14.6.18
+    - alias: caddy
+      condition: caddy.enabled
+      name: caddy-ingress-controller
+      repository: https://caddyserver.github.io/ingress
+      version: 1.1.0
+    description: The open-source no-code platform to build databases, applications,
+      dashboards, automations, and AI agents.
+    digest: 4e091efc2088efd64cb228a240d41554c8926241cfa7641c4885e6c3647f91dd
+    home: https://github.com/baserow/baserow/blob/develop/deploy/helm/baserow?ref_type=heads
+    icon: https://baserow.io/img/favicon_192.png
+    name: baserow
+    sources:
+    - https://github.com/baserow/baserow
+    - https://baserow.io
+    type: application
+    urls:
+    - https://baserow.github.io/baserow-chart/baserow-1.1.6.tgz
+    version: 1.1.6
+  - annotations:
+      artifacthub.io/category: database
+      artifacthub.io/keywords: baserow, database, application, scalable, open-source
+      artifacthub.io/links: |
+        - name: website
+          url: https://baserow.io
+        - name: source
+          url: https://gitlab.com/baserow/baserow
+        - name: helm
+          url: https://github.com/baserow/baserow/blob/develop/deploy/helm/baserow?ref_type=heads
+      artifacthub.io/quality: production
+    apiVersion: v2
     appVersion: 3.0.1
-    created: "2026-12-10T11:01:46.660677368Z"
+    created: "2026-12-17T20:19:17.10477458Z"
     dependencies:
     - alias: baserow-email-receiver
       condition: baserow-email-receiver.enabled
@@ -98,7 +182,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 3.0.0
-    created: "2026-12-10T11:01:46.645237302Z"
+    created: "2026-12-17T20:19:17.089823582Z"
     dependencies:
     - alias: baserow-email-receiver
       condition: baserow-email-receiver.enabled
@@ -182,7 +266,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.4.3
-    created: "2026-12-10T11:01:46.629927233Z"
+    created: "2026-12-17T20:19:17.075467707Z"
     dependencies:
     - alias: baserow-email-receiver
       condition: baserow-email-receiver.enabled
@@ -266,7 +350,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.4.2
-    created: "2026-12-10T11:01:46.614574328Z"
+    created: "2026-12-17T20:19:17.059841486Z"
     dependencies:
     - alias: baserow-email-receiver
       condition: baserow-email-receiver.enabled
@@ -350,7 +434,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.4.1
-    created: "2026-12-10T11:01:46.597547074Z"
+    created: "2026-12-17T20:19:17.045147924Z"
     dependencies:
     - alias: baserow-email-receiver
       condition: baserow-email-receiver.enabled
@@ -434,7 +518,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.4.0
-    created: "2026-12-10T11:01:46.581806386Z"
+    created: "2026-12-17T20:19:17.031490299Z"
     dependencies:
     - alias: baserow-email-receiver
       condition: baserow-email-receiver.enabled
@@ -518,7 +602,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.3.3
-    created: "2026-12-10T11:01:46.510212451Z"
+    created: "2026-12-17T20:19:16.963634553Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -597,7 +681,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.3.2
-    created: "2026-12-10T11:01:46.496673937Z"
+    created: "2026-12-17T20:19:16.949533061Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -676,7 +760,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.3.1
-    created: "2026-12-10T11:01:46.481911736Z"
+    created: "2026-12-17T20:19:16.935711489Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -755,7 +839,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.3.0
-    created: "2026-12-10T11:01:46.466646664Z"
+    created: "2026-12-17T20:19:16.921524549Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -834,7 +918,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.2.2
-    created: "2026-12-10T11:01:46.451318908Z"
+    created: "2026-12-17T20:19:16.907605181Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -913,7 +997,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.2.1
-    created: "2026-12-10T11:01:46.435723854Z"
+    created: "2026-12-17T20:19:16.892707213Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -992,7 +1076,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.2.0
-    created: "2026-12-10T11:01:46.421389798Z"
+    created: "2026-12-17T20:19:16.87835294Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1071,7 +1155,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.1.6
-    created: "2026-12-10T11:01:46.392284578Z"
+    created: "2026-12-17T20:19:16.851874498Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1150,7 +1234,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.1.5
-    created: "2026-12-10T11:01:46.377685778Z"
+    created: "2026-12-17T20:19:16.837638443Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1229,7 +1313,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.1.4
-    created: "2026-12-10T11:01:46.363011275Z"
+    created: "2026-12-17T20:19:16.822967617Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1308,7 +1392,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.1.3
-    created: "2026-12-10T11:01:46.348323221Z"
+    created: "2026-12-17T20:19:16.808817622Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1387,7 +1471,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.1.2
-    created: "2026-12-10T11:01:46.334183292Z"
+    created: "2026-12-17T20:19:16.794239865Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1466,7 +1550,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.1.1
-    created: "2026-12-10T11:01:46.320237676Z"
+    created: "2026-12-17T20:19:16.778051788Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1545,7 +1629,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.1.0
-    created: "2026-12-10T11:01:46.303066925Z"
+    created: "2026-12-17T20:19:16.760521345Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1624,7 +1708,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.0.6
-    created: "2026-12-10T11:01:46.288659654Z"
+    created: "2026-12-17T20:19:16.740711989Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1703,7 +1787,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.0.5
-    created: "2026-12-10T11:01:46.274141226Z"
+    created: "2026-12-17T20:19:16.717649568Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1782,7 +1866,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.0.4
-    created: "2026-12-10T11:01:46.25948201Z"
+    created: "2026-12-17T20:19:16.703613003Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1861,7 +1945,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.0.3
-    created: "2026-12-10T11:01:46.244879726Z"
+    created: "2026-12-17T20:19:16.689398872Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -1940,7 +2024,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.0.2
-    created: "2026-12-10T11:01:46.230575675Z"
+    created: "2026-12-17T20:19:16.675432604Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2019,7 +2103,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.0.1
-    created: "2026-12-10T11:01:46.214381324Z"
+    created: "2026-12-17T20:19:16.662043772Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2098,7 +2182,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 2.0.0
-    created: "2026-12-10T11:01:46.199265096Z"
+    created: "2026-12-17T20:19:16.648284634Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2177,7 +2261,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.35.3
-    created: "2026-12-10T11:01:46.185392089Z"
+    created: "2026-12-17T20:19:16.634032366Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2251,7 +2335,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.35.2
-    created: "2026-12-10T11:01:46.171150927Z"
+    created: "2026-12-17T20:19:16.620135261Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2325,7 +2409,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.35.1
-    created: "2026-12-10T11:01:46.156044924Z"
+    created: "2026-12-17T20:19:16.606232597Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2399,7 +2483,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.34.5
-    created: "2026-12-10T11:01:46.141866688Z"
+    created: "2026-12-17T20:19:16.592518167Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2473,7 +2557,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.34.4
-    created: "2026-12-10T11:01:46.127067211Z"
+    created: "2026-12-17T20:19:16.578661474Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2547,7 +2631,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.34.3
-    created: "2026-12-10T11:01:46.09862894Z"
+    created: "2026-12-17T20:19:16.550700242Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2621,7 +2705,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.34.2
-    created: "2026-12-10T11:01:46.083507459Z"
+    created: "2026-12-17T20:19:16.537678283Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2695,7 +2779,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.34.1
-    created: "2026-12-10T11:01:46.069175606Z"
+    created: "2026-12-17T20:19:16.523693606Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2769,7 +2853,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.34.0
-    created: "2026-12-10T11:01:46.052839723Z"
+    created: "2026-12-17T20:19:16.508320544Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2843,7 +2927,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.33.4
-    created: "2026-12-10T11:01:46.03768754Z"
+    created: "2026-12-17T20:19:16.4913014Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2917,7 +3001,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.33.3
-    created: "2026-12-10T11:01:46.022793972Z"
+    created: "2026-12-17T20:19:16.47569718Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -2991,7 +3075,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.33.2
-    created: "2026-12-10T11:01:46.008054255Z"
+    created: "2026-12-17T20:19:16.461745063Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3065,7 +3149,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.33.1
-    created: "2026-12-10T11:01:45.994071839Z"
+    created: "2026-12-17T20:19:16.448080036Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3139,7 +3223,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.33.0
-    created: "2026-12-10T11:01:45.978935936Z"
+    created: "2026-12-17T20:19:16.434629922Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3213,7 +3297,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.32.5
-    created: "2026-12-10T11:01:45.965174577Z"
+    created: "2026-12-17T20:19:16.420744575Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3287,7 +3371,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.32.4
-    created: "2026-12-10T11:01:45.9346894Z"
+    created: "2026-12-17T20:19:16.392983716Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3361,7 +3445,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.32.3
-    created: "2026-12-10T11:01:45.920187186Z"
+    created: "2026-12-17T20:19:16.378952309Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3435,7 +3519,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.32.2
-    created: "2026-12-10T11:01:45.90454099Z"
+    created: "2026-12-17T20:19:16.365467795Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3509,7 +3593,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.32.1
-    created: "2026-12-10T11:01:45.885806056Z"
+    created: "2026-12-17T20:19:16.343252725Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3583,7 +3667,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.32.0
-    created: "2026-12-10T11:01:45.868117682Z"
+    created: "2026-12-17T20:19:16.325789524Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3657,7 +3741,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.31.1
-    created: "2026-12-10T11:01:45.854335321Z"
+    created: "2026-12-17T20:19:16.311557375Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3731,7 +3815,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.31.0
-    created: "2026-12-10T11:01:45.839418288Z"
+    created: "2026-12-17T20:19:16.29742675Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3805,7 +3889,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.30.1
-    created: "2026-12-10T11:01:45.824772077Z"
+    created: "2026-12-17T20:19:16.283618939Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3879,7 +3963,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.30.0
-    created: "2026-12-10T11:01:45.810052045Z"
+    created: "2026-12-17T20:19:16.269518558Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -3953,7 +4037,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.29.3
-    created: "2026-12-10T11:01:46.567205804Z"
+    created: "2026-12-17T20:19:17.017366684Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4027,7 +4111,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.29.2
-    created: "2026-12-10T11:01:46.553088694Z"
+    created: "2026-12-17T20:19:17.003983491Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4101,7 +4185,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.29.1
-    created: "2026-12-10T11:01:46.538172818Z"
+    created: "2026-12-17T20:19:16.990404274Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4175,7 +4259,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.29.0
-    created: "2026-12-10T11:01:46.524208313Z"
+    created: "2026-12-17T20:19:16.977341862Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4249,7 +4333,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.28.0
-    created: "2026-12-10T11:01:46.406365278Z"
+    created: "2026-12-17T20:19:16.865826254Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4323,7 +4407,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.27.2
-    created: "2026-12-10T11:01:46.112598262Z"
+    created: "2026-12-17T20:19:16.564234482Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4397,7 +4481,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.27.1
-    created: "2026-12-10T11:01:45.950065219Z"
+    created: "2026-12-17T20:19:16.407594062Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4471,7 +4555,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.27.0
-    created: "2026-12-10T11:01:45.795749071Z"
+    created: "2026-12-17T20:19:16.256007673Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4545,7 +4629,7 @@ entries:
       artifacthub.io/quality: production
     apiVersion: v2
     appVersion: 1.26.1
-    created: "2026-12-10T11:01:45.781874196Z"
+    created: "2026-12-17T20:19:16.243498944Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4608,7 +4692,7 @@ entries:
     version: 1.0.0
   - apiVersion: v2
     appVersion: 1.26.1
-    created: "2026-12-10T11:01:45.765233999Z"
+    created: "2026-12-17T20:19:16.23027451Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4666,7 +4750,7 @@ entries:
     version: 0.1.3
   - apiVersion: v2
     appVersion: 1.25.2
-    created: "2026-12-10T11:01:45.751415744Z"
+    created: "2026-12-17T20:19:16.217072049Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4724,7 +4808,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: 1.25.2
-    created: "2026-12-10T11:01:45.735975919Z"
+    created: "2026-12-17T20:19:16.20326571Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4782,7 +4866,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: 1.25.2
-    created: "2026-12-10T11:01:45.722323053Z"
+    created: "2026-12-17T20:19:16.189955377Z"
     dependencies:
     - alias: baserow-backend-asgi
       name: baserow
@@ -4837,4 +4921,4 @@ entries:
     urls:
     - https://baserow.github.io/baserow-chart/baserow-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-10T11:01:45.707298463Z"
+generated: "2026-12-17T20:19:16.175581876Z"
